@@ -275,6 +275,15 @@ cd frontend
 docker-compose up -d
 ```
 
+## ☁️ Easypanel Deployment
+
+If you'd rather not manage Docker yourself, [Easypanel](https://easypanel.io) is a self-hosted deployment platform with a one-click Evo AI template:
+
+[![Deploy on Easypanel][easypanel-btn]][easypanel-deploy]
+
+[easypanel-btn]: https://easypanel.io/img/deploy-on-easypanel-40.svg
+[easypanel-deploy]: https://easypanel.io/templates/evo-ai
+
 ## 🎯 Getting Started
 
 After installation, follow these steps:
