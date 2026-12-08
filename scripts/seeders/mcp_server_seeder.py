@@ -36,6 +36,7 @@ Script to create default MCP servers:
 - Airbnb
 - Serper
 - Firecrawl
+- Floo
 Each with specific configurations
 """
 
@@ -772,6 +773,85 @@ def create_mcp_servers():
                             "examples": [
                                 "firecrawl_generate_llmstxt https://example.com"
                             ],
+                            "inputModes": ["text"],
+                            "outputModes": ["text"],
+                        },
+                    ],
+                    "type": "official",
+                },
+                {
+                    "id": "083b8e06-086e-42dd-818d-e5e079e1643f",
+                    "name": "Floo",
+                    "description": "Floo - build and run production web apps with your agent: hosting, Postgres, auth, scheduled jobs and storage, managed through MCP. The Floo MCP server is remote (Streamable HTTP) and lets agents create and deploy apps, inspect deploys and logs, and manage environment variables. Docs: https://getfloo.com/docs/guides/mcp",
+                    "config_type": "sse",
+                    "config_json": {
+                        "url": "https://api.getfloo.com/mcp",
+                        "headers": {
+                            "Authorization": "Bearer env@@FLOO_KEY"
+                        },
+                    },
+                    "environments": {"FLOO_KEY": "env@@FLOO_KEY"},
+                    "tools": [
+                        {
+                            "id": "list_orgs",
+                            "name": "list_orgs",
+                            "description": "List the Floo organizations the authenticated user belongs to",
+                            "tags": ["floo", "organizations", "list"],
+                            "examples": ["list my Floo organizations"],
+                            "inputModes": ["text"],
+                            "outputModes": ["text"],
+                        },
+                        {
+                            "id": "list_apps",
+                            "name": "list_apps",
+                            "description": "List apps in a Floo organization",
+                            "tags": ["floo", "apps", "list"],
+                            "examples": ["list apps"],
+                            "inputModes": ["text"],
+                            "outputModes": ["text"],
+                        },
+                        {
+                            "id": "create_app",
+                            "name": "create_app",
+                            "description": "Create a new app on Floo",
+                            "tags": ["floo", "apps", "create"],
+                            "examples": ["create app"],
+                            "inputModes": ["text"],
+                            "outputModes": ["text"],
+                        },
+                        {
+                            "id": "plan_deploy",
+                            "name": "plan_deploy",
+                            "description": "Plan a deployment of an app to Floo",
+                            "tags": ["floo", "deploy", "plan"],
+                            "examples": ["plan deploy"],
+                            "inputModes": ["text"],
+                            "outputModes": ["text"],
+                        },
+                        {
+                            "id": "list_deploys",
+                            "name": "list_deploys",
+                            "description": "List deployments of a Floo app",
+                            "tags": ["floo", "deploy", "list"],
+                            "examples": ["list deploys"],
+                            "inputModes": ["text"],
+                            "outputModes": ["text"],
+                        },
+                        {
+                            "id": "get_logs",
+                            "name": "get_logs",
+                            "description": "Get logs for a Floo app",
+                            "tags": ["floo", "logs", "read"],
+                            "examples": ["get logs"],
+                            "inputModes": ["text"],
+                            "outputModes": ["text"],
+                        },
+                        {
+                            "id": "set_env_var",
+                            "name": "set_env_var",
+                            "description": "Set an environment variable on a Floo app",
+                            "tags": ["floo", "env", "create", "update"],
+                            "examples": ["set env var"],
                             "inputModes": ["text"],
                             "outputModes": ["text"],
                         },
